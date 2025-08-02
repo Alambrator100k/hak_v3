@@ -1,0 +1,326 @@
+/* تنسيقات عامة */
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    font-family: 'Arial', sans-serif;
+}
+
+body {
+    background-color: #f5f5f5;
+    color: #333;
+    line-height: 1.6;
+    padding: 20px;
+}
+
+header {
+    text-align: center;
+    margin-bottom: 30px;
+    padding: 20px;
+    background-color: #2c3e50;
+    color: white;
+    border-radius: 5px;
+}
+
+h1, h2, h3 {
+    margin-bottom: 10px;
+}
+
+/* قسم المصادقة */
+.auth-section {
+    background: white;
+    padding: 2rem;
+    border-radius: 8px;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+    max-width: 500px;
+    margin: 0 auto;
+}
+
+/* القائمة الرئيسية */
+.main-menu {
+    margin-top: 2rem;
+}
+
+.menu-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+    gap: 1.5rem;
+}
+
+.menu-item {
+    background: white;
+    border-radius: 8px;
+    padding: 1.5rem;
+    text-align: center;
+    cursor: pointer;
+    transition: transform 0.3s, box-shadow 0.3s;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+}
+
+.menu-item:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+}
+
+.menu-item i {
+    font-size: 2rem;
+    margin-bottom: 1rem;
+    color: #3498db;
+}
+
+.menu-item.imperial i {
+    color: #9b59b6;
+}
+
+.menu-item.imperial {
+    position: relative;
+    overflow: hidden;
+}
+
+.menu-item.imperial::after {
+    content: '';
+    position: absolute;
+    top: -50%;
+    left: -50%;
+    width: 200%;
+    height: 200%;
+    background: linear-gradient(
+        to bottom right,
+        rgba(155, 89, 182, 0),
+        rgba(155, 89, 182, 0.3),
+        rgba(155, 89, 182, 0)
+    );
+    transform: rotate(30deg);
+    animation: imperialGlow 3s linear infinite;
+}
+
+@keyframes imperialGlow {
+    0% { transform: rotate(30deg) translate(-30%, -30%); }
+    100% { transform: rotate(30deg) translate(30%, 30%); }
+}
+
+/* لوحة التحكم */
+.control-panel {
+    position: fixed;
+    bottom: -400px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 90%;
+    max-width: 500px;
+    background: white;
+    border-radius: 10px;
+    box-shadow: 0 -5px 15px rgba(0,0,0,0.1);
+    padding: 15px;
+    transition: bottom 0.3s ease;
+    z-index: 1000;
+}
+
+.control-panel.visible {
+    bottom: 20px;
+}
+
+.panel-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 15px;
+    padding-bottom: 10px;
+    border-bottom: 1px solid #eee;
+}
+
+.panel-header button {
+    background: none;
+    border: none;
+    font-size: 1.2rem;
+    cursor: pointer;
+    color: #e74c3c;
+}
+
+.phone-screen {
+    background: #f9f9f9;
+    border-radius: 8px;
+    padding: 10px;
+    margin-bottom: 15px;
+}
+
+.phone-status {
+    display: flex;
+    justify-content: space-between;
+    padding: 5px 10px;
+    font-size: 0.9rem;
+    color: #555;
+}
+
+.phone-apps {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 15px;
+    padding: 15px;
+}
+
+.app {
+    background: #fff;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    padding: 15px;
+    text-align: center;
+    cursor: pointer;
+    transition: all 0.3s;
+}
+
+.app:hover {
+    background: #f0f0f0;
+    transform: scale(1.05);
+}
+
+.app i {
+    font-size: 1.5rem;
+    display: block;
+    margin-bottom: 5px;
+    color: #3498db;
+}
+
+.panel-controls {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.panel-controls button {
+    padding: 10px;
+    border: none;
+    background: #3498db;
+    color: white;
+    border-radius: 5px;
+    cursor: pointer;
+    transition: background 0.3s;
+}
+
+.panel-controls button:hover {
+    background: #2980b9;
+}
+
+.panel-controls > div {
+    display: flex;
+    justify-content: space-between;
+    gap: 10px;
+}
+
+/* الطرفية */
+.terminal {
+    background: #000;
+    color: #0f0;
+    border-radius: 5px;
+    padding: 15px;
+    margin-top: 30px;
+    font-family: 'Courier New', monospace;
+    max-height: 300px;
+    overflow-y: auto;
+}
+
+.terminal-line {
+    margin-bottom: 5px;
+    word-break: break-all;
+}
+
+.prompt {
+    color: #0f0;
+    margin-left: 5px;
+}
+
+.terminal-input {
+    display: flex;
+    align-items: center;
+}
+
+#terminalInput {
+    background: transparent;
+    border: none;
+    color: #0f0;
+    flex-grow: 1;
+    font-family: 'Courier New', monospace;
+    font-size: 1rem;
+    outline: none;
+    padding: 5px;
+}
+
+.success {
+    color: #0f0;
+}
+
+.error {
+    color: #f00;
+}
+
+.warning {
+    color: #ff0;
+}
+
+/* النوافذ المنبثقة */
+.modal {
+    display: none;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0,0,0,0.5);
+    z-index: 1001;
+    justify-content: center;
+    align-items: center;
+}
+
+.modal-content {
+    background: white;
+    border-radius: 8px;
+    padding: 20px;
+    max-width: 500px;
+    width: 90%;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+}
+
+.modal h2 {
+    color: #2c3e50;
+    text-align: center;
+}
+
+.modal p {
+    margin-bottom: 15px;
+}
+
+.modal-buttons {
+    display: flex;
+    justify-content: center;
+    margin-top: 20px;
+}
+
+.modal-buttons button {
+    padding: 8px 20px;
+    background: #3498db;
+    color: white;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+}
+
+.modal-buttons button:hover {
+    background: #2980b9;
+}
+
+/* رسائل الخطأ */
+.error-message {
+    color: #e74c3c;
+    margin-top: 1rem;
+    text-align: center;
+}
+
+/* التجاوب مع الشاشات الصغيرة */
+@media (max-width: 768px) {
+    .menu-grid {
+        grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+    }
+    
+    .phone-apps {
+        grid-template-columns: 1fr;
+    }
+}

@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>نظام هاكر v3.1.4</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <header>
+        <h1><i class="fas fa-robot"></i> نظام هاكر الإمبراطوري</h1>
+        <p>جميع أدوات الاختراق والتجسس في مكان واحد</p>
+    </header>
+
+    <div class="container">
+        <div class="auth-section" id="authSection">
+            <h2>الدخول للنظام</h2>
+            <form id="loginForm">
+                <div class="form-group">
+                    <label for="userId">معرف المستخدم:</label>
+                    <input type="text" id="userId" required>
+                </div>
+                <button type="submit">دخول</button>
+            </form>
+            <p class="error-message" id="loginError"></p>
+        </div>
+
+        <div class="main-menu" id="mainMenu" style="display: none;">
+            <div class="menu-grid">
+                <div class="menu-item" onclick="runCommand('scan ip')">
+                    <i class="fas fa-network-wired"></i>
+                    <span>مسح الشبكة</span>
+                </div>
+                <div class="menu-item" onclick="runCommand('track phone')">
+                    <i class="fas fa-phone"></i>
+                    <span>تتبع رقم</span>
+                </div>
+                <div class="menu-item" onclick="runCommand('ddos start')">
+                    <i class="fas fa-bolt"></i>
+                    <span>هجوم DDoS</span>
+                </div>
+                <div class="menu-item" onclick="runCommand('decrypt files')">
+                    <i class="fas fa-lock-open"></i>
+                    <span>فك التشفير</span>
+                </div>
+                <div class="menu-item" onclick="runCommand('bruteforce')">
+                    <i class="fas fa-key"></i>
+                    <span>اختراق كلمات السر</span>
+                </div>
+                <div class="menu-item" onclick="runCommand('social scan')">
+                    <i class="fas fa-user-secret"></i>
+                    <span>مسح وسائل التواصل</span>
+                </div>
+                <div class="menu-item imperial" onclick="runCommand('summon emperor')">
+                    <i class="fas fa-crown"></i>
+                    <span>استدعاء الإمبراطور</span>
+                </div>
+                <div class="menu-item imperial" onclick="runCommand('start spy')">
+                    <i class="fas fa-eye"></i>
+                    <span>بدء التجسس</span>
+                </div>
+                <div class="menu-item imperial" onclick="runCommand('activate worm')">
+                    <i class="fas fa-bug"></i>
+                    <span>تفعيل الدودة</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- لوحة التحكم في الهاتف (تظهر عند التجسس) -->
+        <div class="control-panel" id="controlPanel">
+            <div class="panel-header">
+                <h3>لوحة تحكم الجهاز المستهدف</h3>
+                <button onclick="hideControlPanel()"><i class="fas fa-times"></i></button>
+            </div>
+            <div class="phone-screen">
+                <div class="phone-status">
+                    <span>12:45</span>
+                    <span>78% <i class="fas fa-battery-three-quarters"></i></span>
+                </div>
+                <div class="phone-apps">
+                    <div class="app" onclick="openPhoneApp('messages')">
+                        <i class="fas fa-envelope"></i>
+                        <span>الرسائل</span>
+                    </div>
+                    <div class="app" onclick="openPhoneApp('gallery')">
+                        <i class="fas fa-images"></i>
+                        <span>المعرض</span>
+                    </div>
+                    <div class="app" onclick="openPhoneApp('contacts')">
+                        <i class="fas fa-address-book"></i>
+                        <span>جهات الاتصال</span>
+                    </div>
+                    <div class="app" onclick="openPhoneApp('social')">
+                        <i class="fas fa-share-alt"></i>
+                        <span>التواصل</span>
+                    </div>
+                </div>
+            </div>
+            <div class="panel-controls">
+                <button onclick="movePhone('up')"><i class="fas fa-arrow-up"></i> أعلى</button>
+                <div>
+                    <button onclick="movePhone('left')"><i class="fas fa-arrow-left"></i> يسار</button>
+                    <button onclick="movePhone('right')">يمين <i class="fas fa-arrow-right"></i></button>
+                </div>
+                <button onclick="movePhone('down')"><i class="fas fa-arrow-down"></i> أسفل</button>
+            </div>
+        </div>
+
+        <!-- الطرفية -->
+        <div class="terminal" id="terminal">
+            <div class="terminal-output" id="terminalOutput">
+                <div class="terminal-line">
+                    <span class="prompt">root@h4ck3r:~$</span> جاري تحميل النظام...
+                </div>
+                <div class="terminal-line">
+                    <span class="prompt">root@h4ck3r:~$</span> تفعيل وحدات الاختراق...
+                </div>
+                <div class="terminal-line success">
+                    <span class="prompt">root@h4ck3r:~$</span> النظام جاهز للأوامر
+                </div>
+            </div>
+            <div class="terminal-input">
+                <span class="prompt">root@h4ck3r:~$</span>
+                <input type="text" id="terminalInput" autocomplete="off">
+            </div>
+        </div>
+    </div>
+
+    <!-- نافذة الإمبراطور -->
+    <div class="modal" id="emperorModal">
+        <div class="modal-content">
+            <h2><i class="fas fa-crown"></i> تم استدعاء الإمبراطور</h2>
+            <p>سيتم فتح رابط الإمبراطورية في نافذة جديدة</p>
+            <p><a href="https://alambrator100k.github.io/as/" target="_blank">https://alambrator100k.github.io/as/</a></p>
+            <div class="modal-buttons">
+                <button onclick="closeModal('emperorModal')">تم</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- تنبيه قانوني -->
+    <div class="modal" id="disclaimerModal">
+        <div class="modal-content">
+            <h2><i class="fas fa-exclamation-triangle"></i> تنبيه هام</h2>
+            <p>هذا الموقع هو محاكاة لأغراض تعليمية وتوعوية فقط.</p>
+            <p>جميع الوظائف المعروضة هي وهمية ولا تقوم بأي عمليات اختراق حقيقية.</p>
+            <p>الاختراق غير القانوني جريمة يعاقب عليها القانون.</p>
+            <div class="modal-buttons">
+                <button onclick="closeModal('disclaimerModal')">أنا أتفهم</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
